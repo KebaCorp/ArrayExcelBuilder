@@ -9,7 +9,8 @@ services:
       - ${WEB_PATH}:/var/www
     environment:
       APACHE_RUN_USER: "#1000"
-      XDEBUG_CONFIG: "remote_host=192.168.220.1 remote_enable=1"
+      XDEBUG_MODE: "debug"
+      XDEBUG_CONFIG: "client_host=192.168.220.1"
       PHP_IDE_CONFIG: "serverName=Docker"
     networks:
       - internal
@@ -27,11 +28,12 @@ services:
       - internal
 
   composer:
-    image: composer:1.6
+    build:
+      context: ${PHP_FPM_DOCKER_PATH}
     volumes:
-      - ${WEB_PATH}:/var/www/html/
-    working_dir: /var/www/html/
-    command: composer update --ignore-platform-reqs
+      - ${WEB_PATH}:/var/www
+    entrypoint: ["composer"]
+    command: ["install"]
 
 networks:
   internal:
