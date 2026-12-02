@@ -5,7 +5,7 @@ Array Excel Builder extension Change Log
 5.0.0 (unreleased)
 ------------------
 
-- Support PHP 8.0–8.4 and drop PHP 7 support.
+- Support PHP 8.0–8.6 and drop PHP 7 support. The repository lock file uses PhpSpreadsheet 5.12 and requires PHP 8.2 or later.
 - Update PhpSpreadsheet and the three PDF engines for PHP 8, including dompdf 3.1.6.
 
 4.1.0, February 20, 2021

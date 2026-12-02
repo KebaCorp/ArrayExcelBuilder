@@ -23,8 +23,8 @@
   },
   "minimum-stability": "stable",
   "require": {
-    "php": ">=8.0 <8.5",
-    "phpoffice/phpspreadsheet": "^1.30",
+    "php": ">=8.0 <8.7",
+    "phpoffice/phpspreadsheet": "^1.30.9 || ^5.12",
     "dompdf/dompdf": "^3.1.6",
     "mpdf/mpdf": "^8.3",
     "tecnickcom/tcpdf": "^6.11",
@@ -48,7 +48,7 @@
   "config": {
     "optimize-autoloader": true,
     "platform": {
-      "php": "8.0.30"
+      "php": "8.2.0"
     }
   }
 }

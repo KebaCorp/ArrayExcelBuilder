@@ -468,6 +468,8 @@ class ArrayExcelBuilder
         // Cell counting starts from one
         ++$columnId;
         ++$rowId;
+        $columnIndex = Coordinate::stringFromColumnIndex($columnId);
+        $cellCoordinate = $columnIndex . $rowId;
 
         // Get active sheet
         $sheet = $this->_spreadsheet->getActiveSheet();
@@ -477,7 +479,7 @@ class ArrayExcelBuilder
             if ($cellData === '') {
                 return false;
             } else {
-                $sheet->setCellValueByColumnAndRow($columnId, $rowId, $this->_normalizeValue($cellData));
+                $sheet->setCellValue($cellCoordinate, $this->_normalizeValue($cellData));
 
                 return true;
             }
@@ -485,7 +487,7 @@ class ArrayExcelBuilder
             // Optimize set value
             if (!empty($cellData)) {
                 if (count($cellData) == 1 && isset($cellData['value'])) {
-                    $sheet->setCellValueByColumnAndRow($columnId, $rowId, $this->_normalizeValue($cellData['value']));
+                    $sheet->setCellValue($cellCoordinate, $this->_normalizeValue($cellData['value']));
 
                     return true;
                 } elseif ($cellData['value'] === '') {
@@ -496,19 +498,16 @@ class ArrayExcelBuilder
             }
         }
 
-        // Get column index
-        $columnIndex = Coordinate::stringFromColumnIndex($columnId);
-
         // Set data from params and cell data to cell DTO
         $data = new ArrayExcelBuilderCellDTO();
         $data->setDataFromArray($cellData);
 
         // Set value
-        $sheet->setCellValueByColumnAndRow($columnId, $rowId, $data->getValue());
+        $sheet->setCellValue($cellCoordinate, $data->getValue());
 
         // Cell comment
         if ($comment = $data->getComment()) {
-            $sheet->getCommentByColumnAndRow($columnId, $rowId)->getText()->createTextRun($comment);
+            $sheet->getComment($cellCoordinate)->getText()->createTextRun($comment);
         }
 
         // Merge columns and rows
@@ -516,12 +515,13 @@ class ArrayExcelBuilder
             $columnDestinationID = $data->getMergeColumns() > 0 ? $columnId + $data->getMergeColumns() : $columnId;
             $rowDestinationID = $data->getMergeRows() > 0 ? $rowId + $data->getMergeRows() : $rowId;
 
-            $sheet->mergeCellsByColumnAndRow($columnId, $rowId, $columnDestinationID, $rowDestinationID);
+            $destination = Coordinate::stringFromColumnIndex($columnDestinationID) . $rowDestinationID;
+            $sheet->mergeCells($cellCoordinate . ':' . $destination);
         }
 
         // Style params
         if ($data->isStyleParams()) {
-            $style = $sheet->getCell($columnIndex . $rowId)->getStyle();
+            $style = $sheet->getCell($cellCoordinate)->getStyle();
 
             // Cell font color
             if ($fontColor = $data->getFontColor()) {
@@ -617,7 +617,7 @@ class ArrayExcelBuilder
 
         // Cell hyperlink. For example: 'sheet://"Sheet name"!A1' or 'www.example.com'
         if ($url = $data->getUrl()) {
-            $sheet->getCell($columnIndex . $rowId)->getHyperlink()->setUrl($url);
+            $sheet->getCell($cellCoordinate)->getHyperlink()->setUrl($url);
         }
 
         // Sets image
@@ -644,7 +644,7 @@ class ArrayExcelBuilder
             }
 
             $objDrawing->setWorksheet($sheet);
-            $objDrawing->setCoordinates($columnIndex . $rowId);
+            $objDrawing->setCoordinates($cellCoordinate);
         }
 
         // Runs callback function
