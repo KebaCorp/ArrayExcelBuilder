@@ -21,7 +21,8 @@ Requirements:
 -------------
 
 
-- PHP 8.0–8.4.
+- PHP 8.0–8.6. Applications on PHP 8.0–8.1 use PhpSpreadsheet 1.30.
+- Installing dependencies from this repository's `composer.lock` requires PHP 8.2–8.6.
 - Composer 2.
 
 

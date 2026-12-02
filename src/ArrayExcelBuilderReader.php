@@ -8,6 +8,7 @@
 
 namespace KebaCorp\ArrayExcelBuilder;
 
+use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Reader\Csv;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
@@ -72,10 +73,11 @@ trait ArrayExcelBuilderReader
             $cells = $this->_spreadsheet->getActiveSheet()->getCellCollection();
             $maxRowAndColumn = $cells->getHighestRowAndColumn();
             $maxRow = $maxRowAndColumn['row'];
-            $maxColumn = ++$maxRowAndColumn['column'];
+            $maxColumn = Coordinate::columnIndexFromString($maxRowAndColumn['column']);
 
             for ($row = 0; $row <= $maxRow; $row++) {
-                for ($col = 'A'; $col != $maxColumn; $col++) {
+                for ($column = 1; $column <= $maxColumn; $column++) {
+                    $col = Coordinate::stringFromColumnIndex($column);
                     if ($cells->has($col . $row)) {
                         $result[$sheetIndex][$col][$row] = $cells->get($col . $row)->getValue();
                     }
@@ -106,10 +108,11 @@ trait ArrayExcelBuilderReader
             $cells = $this->_spreadsheet->getActiveSheet()->getCellCollection();
             $maxRowAndColumn = $cells->getHighestRowAndColumn();
             $maxRow = $maxRowAndColumn['row'];
-            $maxColumn = ++$maxRowAndColumn['column'];
+            $maxColumn = Coordinate::columnIndexFromString($maxRowAndColumn['column']);
 
             for ($row = 1; $row <= $maxRow; $row++) {
-                for ($col = 'A'; $col != $maxColumn; $col++) {
+                for ($column = 1; $column <= $maxColumn; $column++) {
+                    $col = Coordinate::stringFromColumnIndex($column);
                     if ($cells->has($col . $row)) {
                         $result[] = $cells->get($col . $row)->getValue();
                     }
@@ -141,11 +144,12 @@ trait ArrayExcelBuilderReader
             $cells = $this->_spreadsheet->getActiveSheet()->getCellCollection();
             $maxRowAndColumn = $cells->getHighestRowAndColumn();
             $maxRow = $maxRowAndColumn['row'];
-            $maxColumn = ++$maxRowAndColumn['column'];
+            $maxColumn = Coordinate::columnIndexFromString($maxRowAndColumn['column']);
 
             $headers = [];
             for ($row = 0; $row <= $maxRow; $row++) {
-                for ($col = 'A'; $col != $maxColumn; $col++) {
+                for ($column = 1; $column <= $maxColumn; $column++) {
+                    $col = Coordinate::stringFromColumnIndex($column);
 
                     if ($row === 1) {
                         if ($cells->has($col . $row)) {
