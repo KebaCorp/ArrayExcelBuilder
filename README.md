@@ -21,8 +21,8 @@ Requirements:
 -------------
 
 
-- PHP 5.6 and higher.
-- PHP 7.4 is supported since ArrayExcelBuilder v4.0.1
+- PHP 8.0–8.4.
+- Composer 2.
 
 
 

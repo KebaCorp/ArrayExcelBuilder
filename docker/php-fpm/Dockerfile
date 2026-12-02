@@ -1,49 +1,20 @@
-FROM php:7.2-fpm
+FROM php:8.2-fpm-bookworm
 
-RUN apt-get update && apt-get install -y \
-        unzip \
-        curl \
-        wget \
+RUN apt-get update && apt-get install -y --no-install-recommends \
         git \
         libfreetype6-dev \
         libjpeg62-turbo-dev \
-        libxslt-dev \
-        libicu-dev \
-        libmcrypt-dev \
-        libxml2-dev \
-        libsodium-dev \
-        zlib1g-dev \
-        libpcre3-dev \
-        libcurl4-openssl-dev \
-        pkg-config \
-        libssl-dev \
-    && ACCEPT_EULA=Y \
-        DEBIAN_FRONTEND=noninteractive \
-        apt-get install \
-        libfreetype6-dev \
-        libjpeg62-turbo-dev \
+        libonig-dev \
         libpng-dev \
-    && docker-php-ext-configure \
-        gd \
-    && docker-php-ext-install \
-        gd \
-        mbstring \
-        mysqli \
-        pdo_mysql \
-        zip \
-    && pecl install \
-        apcu_bc \
-        xdebug-2.7.1 \
-    && docker-php-ext-enable xdebug
+        libzip-dev \
+        unzip \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install gd mbstring mysqli pdo_mysql zip \
+    && pecl install xdebug \
+    && docker-php-ext-enable xdebug \
+    && rm -rf /var/lib/apt/lists/*
 
-# Composer
-RUN curl -sS https://getcomposer.org/installer | php -- \
-        --filename=composer \
-        --install-dir=/usr/local/bin && \
-        echo "alias composer='composer'" >> /root/.bashrc && \
-        composer
-
-# Php.ini
-ADD php.ini /usr/local/etc/php
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+COPY php.ini /usr/local/etc/php/php.ini
 
 WORKDIR /var/www

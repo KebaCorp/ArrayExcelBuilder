@@ -2,6 +2,12 @@
 Array Excel Builder extension Change Log
 ========================================
 
+5.0.0 (unreleased)
+------------------
+
+- Support PHP 8.0–8.4 and drop PHP 7 support.
+- Update PhpSpreadsheet and the three PDF engines for PHP 8, including dompdf 3.1.6.
+
 4.1.0, February 20, 2021
 ------------------------
 
